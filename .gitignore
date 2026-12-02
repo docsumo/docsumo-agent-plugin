@@ -8,7 +8,9 @@
 !/README.md
 !/GUIDE.md
 !/LICENSE
-!/CHANGELOG.md
+!/SECURITY.md
+!/CONTRIBUTING.md
+!/CODE_OF_CONDUCT.md
 
 # Claude Code manifest, MCP server and the marketplace both clients read
 !/.claude-plugin/
@@ -21,9 +23,8 @@
 !/skills/
 !/assets/
 
-# CI, release workflow and repository checks
+# CI, release workflow, code owners, issue forms and repository checks
 !/.github/
-!/.pre-commit-config.yaml
 
 # Never commit these, even inside an allowed folder
 

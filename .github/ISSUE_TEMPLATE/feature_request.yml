@@ -1,0 +1,20 @@
+name: Idea or request
+description: Something the plugin should do, or a skill that gives a wrong or unclear answer.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. **Never paste your API key, customer documents or extracted data.**
+  - type: textarea
+    id: request
+    attributes:
+      label: What you'd like
+      description: What you were trying to do in Docsumo, and what the plugin should do or answer instead.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: A question you asked and the reply you got, if it helps. Remove anything private first.

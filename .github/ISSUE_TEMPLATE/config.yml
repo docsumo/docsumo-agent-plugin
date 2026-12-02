@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Help with your Docsumo account or documents
+    url: https://support.docsumo.com
+    about: Questions about your account, documents, extraction or billing. You can also email support@docsumo.com.
+  - name: Report a security problem
+    url: https://github.com/docsumo/docsumo-agent-plugin/security/advisories/new
+    about: Report it privately, never in a public issue. See SECURITY.md.
