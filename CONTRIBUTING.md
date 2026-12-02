@@ -33,7 +33,12 @@ have a fix in mind, describe it in an issue and a maintainer will make the chang
 - The `Validate / plugin` check must pass. It validates the plugin and the marketplace with Claude Code, checks that
   both `plugin.json` files carry the same version and, on pull requests into `main`, that the version is higher than
   the one on `main` and every release.
-- Write titles in the Conventional Commits style the history uses, for example `feat(skills): …` or `fix(ci): …`.
+- Suggested titles, not enforced:
+  - A pull request that ships or tests a version names its target and the version, so everyone can see what it
+    releases: `[Merge Main] v0.1.3: …` for a release, `[Merge Staging] v0.1.3: …` or
+    `[Merge Staging] v0.1.3-rc1: …` for `staging`.
+  - Other pull requests use the Conventional Commits style the history uses, for example `feat(skills): …` or
+    `fix(ci): …`.
 
 Dependabot opens its monthly update into `staging`, but a security update always targets `main`: change that pull
 request's base to `staging`.

@@ -27,10 +27,11 @@ release. The Validate check fails otherwise. Everything before that is up to you
 
 ## Stable release (automatic)
 
-Label the pull request into `main` `release`, so the notes list the changes rather than the release pull request
-itself, and merge it. The Release workflow creates the `v<version>` tag on the merge commit and a GitHub
-Release marked **Latest**, with notes listing the pull requests merged since the last stable release, grouped by label.
-Edit the notes on the release page if they need more context.
+Open the pull request into `main`, titled for example `[Merge Main] v0.2.0: …` (a suggested convention, see
+[CONTRIBUTING.md](../CONTRIBUTING.md#pull-requests)). Label it `release`, so the notes list the changes rather than the
+release pull request itself, and merge it. The Release workflow creates the `v<version>` tag on the merge commit and a
+GitHub Release marked **Latest**, with notes listing the pull requests merged since the last stable release, grouped by
+label. Edit the notes on the release page if they need more context.
 
 If the publish job fails:
 
