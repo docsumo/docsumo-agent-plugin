@@ -1,0 +1,15 @@
+# Keeps the workflows' pinned actions current: one grouped pull request a month, into staging.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: staging
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7 # skip releases younger than a week
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore(ci)"
