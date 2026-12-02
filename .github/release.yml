@@ -1,0 +1,15 @@
+# Groups the notes that "Generate release notes" and the Release workflow write, by pull request label.
+changelog:
+  exclude:
+    labels: [release]
+  categories:
+    - title: New and improved
+      labels: [enhancement]
+    - title: Fixes
+      labels: [bug, hotfix]
+    - title: Documentation
+      labels: [documentation]
+    - title: Maintenance
+      labels: [dependencies, github_actions]
+    - title: Other changes
+      labels: ["*"]

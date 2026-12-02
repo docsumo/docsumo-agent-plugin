@@ -12,7 +12,7 @@
     python3 .github/scripts/plugin_version.py release                 # check a release published by hand
 
 `release` reads the release from RELEASE_TAG, RELEASE_TITLE, RELEASE_NOTES and RELEASE_PRERELEASE ("true" or
-"false"), and checks the commit that is checked out. A stable release must be on STABLE_REF (default origin/master).
+"false"), and checks the commit that is checked out. A stable release must be on STABLE_REF (default origin/main).
 """
 
 import json
@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[2]
 GIT = shutil.which("git") or "git"
 MANIFESTS = (".claude-plugin/plugin.json", ".codex-plugin/plugin.json")
 MARKETPLACE = ".claude-plugin/marketplace.json"
-# MAJOR.MINOR.PATCH with an optional pre-release such as 0.2.0-rc.1 (semver.org, no build metadata).
+# MAJOR.MINOR.PATCH with an optional pre-release such as 0.2.0-rc1 (semver.org, no build metadata).
 SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$")
 
 
@@ -58,7 +58,7 @@ def is_prerelease(version):
 
 
 def precedence(version):
-    """Sort key that follows semver precedence: 0.2.0-rc.1 < 0.2.0-rc.2 < 0.2.0 < 0.2.1."""
+    """Sort key that follows semver precedence: 0.2.0-rc1 < 0.2.0-rc2 < 0.2.0 < 0.2.1."""
     match = SEMVER.match(version)
     if not match:
         raise ValueError(f"not a version: {version!r}")
@@ -76,7 +76,7 @@ def manifest_version():
         fail("the manifests disagree on the version: " + ", ".join(f"{k} has {v!r}" for k, v in versions.items()))
     version = versions[MANIFESTS[0]]
     if not isinstance(version, str) or not SEMVER.match(version):
-        fail(f"version {version!r} is not MAJOR.MINOR.PATCH or MAJOR.MINOR.PATCH-PRERELEASE (e.g. 0.2.0-rc.1)")
+        fail(f"version {version!r} is not MAJOR.MINOR.PATCH or MAJOR.MINOR.PATCH-PRERELEASE (e.g. 0.2.0-rc1)")
     for plugin in read_json(MARKETPLACE).get("plugins", []):
         if "version" in plugin:
             fail(
@@ -120,7 +120,7 @@ def last_release(version):
 
 def check(version, stable, unreleased, newer_than):
     if stable and is_prerelease(version):
-        fail(f"{version} is a pre-release; master takes only stable versions such as {version.split('-')[0]}")
+        fail(f"{version} is a pre-release; main takes only stable versions such as {version.split('-')[0]}")
     if newer_than is not None:
         base = version_at(newer_than)
         if precedence(version) <= precedence(base):
@@ -136,7 +136,7 @@ def release(version):
     title = os.environ.get("RELEASE_TITLE", "").strip()
     notes = os.environ.get("RELEASE_NOTES", "").strip()
     prerelease = os.environ.get("RELEASE_PRERELEASE", "").strip().lower()
-    stable_ref = os.environ.get("STABLE_REF", "origin/master")
+    stable_ref = os.environ.get("STABLE_REF", "origin/main")
     if prerelease not in {"true", "false"}:
         fail(f"RELEASE_PRERELEASE must be true or false, not {prerelease!r}")
     errors = []
@@ -150,17 +150,17 @@ def release(version):
 
     if prerelease == "true":
         if not is_prerelease(version):
-            errors.append(f"a pre-release needs a version such as {version}-rc.1 in both plugin.json files")
+            errors.append(f"a pre-release needs a version such as {version}-rc1 in both plugin.json files")
     elif is_prerelease(version):
-        errors.append(f"{version} is a pre-release version: tick Pre-release, or release a stable version from master")
+        errors.append(f"{version} is a pre-release version: tick Pre-release, or release a stable version from main")
     else:
-        on_master = git("merge-base", "--is-ancestor", "HEAD", stable_ref)
-        if on_master.returncode == 1:
+        on_main = git("merge-base", "--is-ancestor", "HEAD", stable_ref)
+        if on_main.returncode == 1:
             errors.append(
-                f"a stable release must come from master, and this commit is not on {stable_ref}: set Target to master"
+                f"a stable release must come from main, and this commit is not on {stable_ref}: set Target to main"
             )
-        elif on_master.returncode:
-            errors.append(f"cannot check that the commit is on {stable_ref}: {on_master.stderr.strip()}")
+        elif on_main.returncode:
+            errors.append(f"cannot check that the commit is on {stable_ref}: {on_main.stderr.strip()}")
 
     released = highest_release_at_or_above(version, exclude_tag=tag)
     if released:
@@ -181,7 +181,7 @@ def main(argv):
     if "--newer-than" in args:
         at = args.index("--newer-than")
         if at + 1 >= len(args):
-            fail("--newer-than needs a git ref, e.g. origin/master")
+            fail("--newer-than needs a git ref, e.g. origin/main")
         newer_than = args[at + 1]
         del args[at : at + 2]
     unknown = set(args) - {"--stable", "--unreleased"}

@@ -1,0 +1,42 @@
+name: Bug report
+description: The plugin doesn't install, connect or behave as the guide says.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. **Never paste your API key, customer documents or extracted data.** If the problem
+        involves a specific document or account, email support@docsumo.com instead.
+  - type: dropdown
+    id: client
+    attributes:
+      label: App
+      options:
+        - Claude Code
+        - Claude Desktop (Code tab)
+        - Codex
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: The plugin version (`claude plugin list` or `codex plugin list`) and the app's version.
+      placeholder: "plugin 0.1.2, Claude Code 2.1.333"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you asked or ran, what you expected, and what happened instead. Include any error message.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Install the plugin with ...
+        2. Ask "..."
+        3. ...
